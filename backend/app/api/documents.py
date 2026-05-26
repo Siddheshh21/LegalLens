@@ -10,7 +10,6 @@ from app.services.search_service import SearchService
 from app.database import get_db
 
 router = APIRouter()
-document_service = DocumentService()
 
 # --- Models ---
 class DocumentChatRequest(BaseModel):
@@ -35,6 +34,7 @@ async def analyze_document(file: UploadFile = File(...)) -> Dict[str, Any]:
     Returns structured analysis including summary, risks, key clauses, etc.
     """
     try:
+        document_service = DocumentService()
         # 1. Parse Document
         text = await document_service.parse_document(file)
         
@@ -62,6 +62,7 @@ async def chat_with_document(
     """
     try:
         # 2. Generate Answer using LLM
+        document_service = DocumentService()
         prompt_template = """You are an expert Legal AI Assistant. Answer the user's question based ONLY on the provided Document Text.
 
         uploaded_document_text:

@@ -98,6 +98,11 @@ async def chat(
             is_relevant=result.is_relevant
         )
         
+    except ValueError as e:
+        raise HTTPException(
+            status_code=503,
+            detail=f"AI service unavailable: {str(e)}"
+        )
     except Exception as e:
         raise HTTPException(
             status_code=500,

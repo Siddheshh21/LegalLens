@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { Upload, FileText, X, CheckCircle2, AlertCircle, File, Loader2, Sparkles, BookOpen, Send } from "lucide-react";
 import { useLanguage } from "@/components/LanguageProvider";
 
@@ -29,6 +29,7 @@ export default function DocumentsPage() {
         { role: "assistant", content: "I've analyzed your document. You can ask me questions about specific clauses or legal implications." }
     ]);
     const [isChatLoading, setIsChatLoading] = useState(false);
+    const fileInputRef = useRef<HTMLInputElement>(null);
 
     const handleDrag = (e: React.DragEvent) => {
         e.preventDefault();
@@ -248,7 +249,7 @@ export default function DocumentsPage() {
                                             {t.documents.supportedFormats}
                                         </p>
                                     </div>
-                                    <button className="pointer-events-auto px-6 py-2.5 bg-slate-900 dark:bg-white text-white dark:text-slate-900 rounded-xl font-medium hover:opacity-90 transition-opacity shadow-lg shadow-purple-500/20">
+                                    <button onClick={() => fileInputRef.current?.click()} className="pointer-events-auto px-6 py-2.5 bg-slate-900 dark:bg-white text-white dark:text-slate-900 rounded-xl font-medium hover:opacity-90 transition-opacity shadow-lg shadow-purple-500/20">
                                         {t.documents.chooseFiles}
                                     </button>
                                 </div>
@@ -287,7 +288,9 @@ export default function DocumentsPage() {
                             {/* Overlay input for click to upload */}
                             {uploadState === "idle" && (
                                 <input
+                                    ref={fileInputRef}
                                     type="file"
+                                    accept=".pdf,.docx,.doc,.txt"
                                     className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
                                     onChange={(e) => e.target.files?.[0] && handleFiles(e.target.files[0])}
                                 />

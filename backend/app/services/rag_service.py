@@ -112,6 +112,9 @@ Respond with ONLY the category name. Nothing else."""
         self.session = session
         self.search_service = SearchService(session)
         
+        if not settings.groq_api_key:
+            raise ValueError("GROQ_API_KEY is not configured. Please set it in the .env file.")
+        
         # Initialize Groq LLM (High Performance)
         self.llm = ChatGroq(
             model="llama-3.3-70b-versatile",
@@ -366,11 +369,6 @@ CONTEXT FROM LEGAL SECTIONS (Use if relevant):
             is_relevant=True
         )
 
-    async def compare_laws(self, query: str) -> dict:
-        """
-        Compare old vs new law provisions.
-        Returns structured data for frontend comparison view.
-        """
     async def compare_laws(self, query: str) -> dict:
         """
         Compare old vs new law provisions.

@@ -20,6 +20,11 @@ class DocumentService:
     """Service for parsing and analyzing legal documents."""
 
     def __init__(self):
+        if not settings.groq_api_key:
+            raise HTTPException(
+                status_code=503,
+                detail="AI service unavailable: GROQ_API_KEY is not configured. Please set it in the .env file."
+            )
         # Use Groq Llama 3.3 for analysis
         self.llm = ChatGroq(
             model="llama-3.3-70b-versatile",
